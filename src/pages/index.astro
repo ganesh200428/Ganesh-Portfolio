@@ -1,8 +1,22 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import App from "../components/react/App";
+import Hero from "../components/Hero.astro";
+import About from "../components/About.astro";
+import Experience from "../components/Experience.astro";
+import Skills from "../components/Skills.astro";
+import Projects from "../components/Projects.astro";
+import Achievements from "../components/Achievements.astro";
+import Credentials from "../components/Credentials.astro";
+import Contact from "../components/Contact.astro";
 ---
 
 <Layout>
-  <App client:load />
+  <Hero />
+  <About />
+  <Experience />
+  <Skills />
+  <Projects />
+  <Achievements />
+  <Credentials />
+  <Contact />
 </Layout>

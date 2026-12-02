@@ -1,0 +1,27 @@
+---
+import Section from "./Section.astro";
+import Icon from "./Icon.astro";
+import { skillGroups } from "../data/portfolio";
+---
+
+<Section id="skills" eyebrow="What I work with" title="Technical Skills" tone="surface">
+  <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+    {
+      skillGroups.map((group) => (
+        <article class="card">
+          <div class="flex items-center gap-3">
+            <span class="icon-tile h-10 w-10">
+              <Icon name={group.icon} />
+            </span>
+            <h3 class="text-base leading-snug">{group.title}</h3>
+          </div>
+          <ul class="mt-5 flex flex-wrap gap-2">
+            {group.items.map((item) => (
+              <li class="chip">{item}</li>
+            ))}
+          </ul>
+        </article>
+      ))
+    }
+  </div>
+</Section>

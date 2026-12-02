@@ -1,0 +1,54 @@
+---
+import Section from "./Section.astro";
+import Icon from "./Icon.astro";
+import ProjectCard from "./ProjectCard.astro";
+import { experience, profile, projects } from "../data/portfolio";
+
+const personal = projects.filter((project) => project.kind === "personal");
+const professional = projects.filter((project) => project.kind === "professional");
+---
+
+<Section
+  id="projects"
+  eyebrow="Selected work"
+  title="Featured Projects"
+  intro="Personal projects are listed separately from professional work delivered in my role. Client data is not shown."
+>
+  <div class="space-y-14">
+    <div>
+      <h3 class="text-xl">Personal Projects</h3>
+      <p class="mt-1 text-muted">Self-initiated analytics and AI projects.</p>
+      <div class="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {
+          personal.map((project, index) => (
+            <ProjectCard
+              project={project}
+              class={index === personal.length - 1 && personal.length % 2 === 1 ? "md:col-span-2 lg:col-span-1" : ""}
+            />
+          ))
+        }
+      </div>
+    </div>
+
+    <div>
+      <h3 class="text-xl">Professional Work</h3>
+      <p class="mt-1 text-muted">Solutions delivered as part of my role at {experience[0].org}.</p>
+      <div class="mt-6 grid gap-6 md:grid-cols-2">
+        {professional.map((project) => <ProjectCard project={project} />)}
+      </div>
+    </div>
+
+    <p>
+      <a
+        href={profile.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1.5 text-sm font-semibold text-accent transition-colors hover:text-accent-strong"
+      >
+        More projects on GitHub
+        <Icon name="arrow-up-right" class="h-4 w-4" />
+        <span class="sr-only">(opens in a new tab)</span>
+      </a>
+    </p>
+  </div>
+</Section>

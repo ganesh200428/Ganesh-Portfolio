@@ -1,0 +1,80 @@
+---
+import { Picture } from "astro:assets";
+import portrait from "../assets/profile.png";
+import Icon from "./Icon.astro";
+import { experience, profile } from "../data/portfolio";
+
+const current = experience[0];
+
+const socials = [
+  { label: "LinkedIn", href: profile.linkedin, icon: "linkedin" },
+  { label: "GitHub", href: profile.github, icon: "github" },
+] as const;
+---
+
+<section id="home" aria-labelledby="hero-title" class="bg-page">
+  <div
+    class="container-page grid items-center gap-12 py-12 sm:py-16 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-20 lg:py-24"
+  >
+    <div>
+      <h1 id="hero-title" class="text-5xl sm:text-6xl lg:text-7xl">{profile.name}</h1>
+      <p class="mt-4 text-lg font-medium text-accent sm:text-xl lg:text-2xl">{profile.headline}</p>
+      <p class="mt-6 max-w-xl text-lg leading-relaxed text-muted">{profile.intro}</p>
+
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="/#projects" class="btn btn-primary">
+          View My Work
+          <Icon name="arrow-down" class="h-4 w-4" />
+        </a>
+        <a href={profile.resume} download="Ganesh_S_Resume.pdf" class="btn btn-secondary">
+          <Icon name="download" class="h-4 w-4" />
+          Download Resume
+        </a>
+        <a href="/#contact" class="btn btn-secondary">Contact Me</a>
+      </div>
+
+      <ul class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+        {
+          socials.map((social) => (
+            <li>
+              <a
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 text-sm font-semibold text-muted transition-colors hover:text-accent"
+              >
+                <Icon name={social.icon} class="h-5 w-5" />
+                {social.label}
+                <span class="sr-only">(opens in a new tab)</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <figure class="w-48 sm:w-56 lg:ml-auto lg:w-full lg:max-w-sm">
+      <div class="rounded-2xl border border-line bg-surface p-1.5">
+        <Picture
+          src={portrait}
+          alt={`Portrait of ${profile.name}`}
+          formats={["avif", "webp"]}
+          fallbackFormat="jpeg"
+          widths={[224, 448, 672]}
+          sizes="(min-width: 1024px) 384px, (min-width: 640px) 224px, 192px"
+          quality={80}
+          loading="eager"
+          fetchpriority="high"
+          class="aspect-square w-full rounded-xl object-cover object-[50%_20%]"
+        />
+      </div>
+      <figcaption class="mt-4">
+        <p class="text-sm font-semibold text-ink">{current.role}, {current.org}</p>
+        <p class="mt-1 flex items-center gap-1.5 text-sm text-muted">
+          <Icon name="map-pin" class="h-4 w-4 shrink-0" />
+          {profile.location}
+        </p>
+      </figcaption>
+    </figure>
+  </div>
+</section>

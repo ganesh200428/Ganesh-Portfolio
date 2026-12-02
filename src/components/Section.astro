@@ -1,0 +1,27 @@
+---
+interface Props {
+  id: string;
+  eyebrow: string;
+  title: string;
+  intro?: string;
+  /** Alternating background keeps neighbouring sections visually distinct without heavy borders. */
+  tone?: "page" | "surface";
+}
+
+const { id, eyebrow, title, intro, tone = "page" } = Astro.props;
+---
+
+<section
+  id={id}
+  aria-labelledby={`${id}-title`}
+  class:list={["py-16 md:py-24", tone === "surface" ? "border-y border-line bg-surface" : "bg-page"]}
+>
+  <div class="container-page">
+    <header class="mb-10 max-w-2xl md:mb-14">
+      <p class="eyebrow">{eyebrow}</p>
+      <h2 id={`${id}-title`} class="mt-3 text-3xl md:text-4xl">{title}</h2>
+      {intro && <p class="mt-4 text-lg text-muted">{intro}</p>}
+    </header>
+    <slot />
+  </div>
+</section>

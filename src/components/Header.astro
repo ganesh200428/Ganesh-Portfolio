@@ -1,0 +1,156 @@
+---
+import Icon from "./Icon.astro";
+import { navLinks, profile } from "../data/portfolio";
+---
+
+<a
+  href="#main"
+  class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-brand focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-on-brand"
+>
+  Skip to content
+</a>
+
+<header class="sticky top-0 z-50 border-b border-line bg-page/90 backdrop-blur">
+  <nav aria-label="Primary" class="container-page flex h-16 items-center justify-between">
+    <a href="/#home" class="flex items-center gap-2.5 text-ink" aria-label={`${profile.name}, back to top`}>
+      <span class="grid h-8 w-8 place-items-center rounded-md bg-brand text-[0.8125rem] font-semibold text-on-brand">GS</span>
+      <span class="text-[0.95rem] font-semibold tracking-tight">{profile.name}</span>
+    </a>
+
+    <ul class="hidden items-center gap-1 lg:flex">
+      {
+        navLinks.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              data-nav-link
+              class="rounded-md px-3 py-2 text-sm font-medium text-muted transition-colors hover:text-ink aria-[current=true]:bg-accent-soft aria-[current=true]:text-accent-strong"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="flex items-center gap-1">
+      <button
+        type="button"
+        data-theme-toggle
+        class="grid h-10 w-10 place-items-center rounded-md text-muted transition-colors hover:bg-surface hover:text-ink"
+        aria-label="Switch to dark mode"
+      >
+        <Icon name="moon" class="h-5 w-5 dark:hidden" />
+        <Icon name="sun" class="hidden h-5 w-5 dark:block" />
+      </button>
+
+      <button
+        type="button"
+        id="menu-button"
+        class="group grid h-10 w-10 place-items-center rounded-md text-ink transition-colors hover:bg-surface lg:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Open menu"
+      >
+        <Icon name="menu" class="h-5 w-5 group-aria-expanded:hidden" />
+        <Icon name="x" class="hidden h-5 w-5 group-aria-expanded:block" />
+      </button>
+    </div>
+  </nav>
+
+  <div id="mobile-menu" hidden class="border-t border-line bg-page lg:hidden">
+    <ul class="container-page flex flex-col gap-1 py-3">
+      {
+        navLinks.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              data-nav-link
+              class="block rounded-md px-3 py-2.5 text-[0.95rem] font-medium text-muted transition-colors hover:bg-surface hover:text-ink aria-[current=true]:bg-accent-soft aria-[current=true]:text-accent-strong"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</header>
+
+<script>
+  const root = document.documentElement;
+  const themeToggle = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
+  const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+
+  // The saved theme is applied before first paint by an inline script in the layout; this keeps the
+  // button label and browser chrome colour in step with it.
+  const syncTheme = () => {
+    const dark = root.classList.contains("dark");
+    themeToggle?.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+    themeColor?.setAttribute("content", dark ? "#0b1220" : "#ffffff");
+  };
+
+  syncTheme();
+  themeToggle?.addEventListener("click", () => {
+    const dark = root.classList.toggle("dark");
+    try {
+      localStorage.setItem("theme", dark ? "dark" : "light");
+    } catch {
+      // Storage can be blocked (private mode); the choice then simply lasts for this page view.
+    }
+    syncTheme();
+  });
+
+  const button = document.querySelector<HTMLButtonElement>("#menu-button");
+  const menu = document.querySelector<HTMLElement>("#mobile-menu");
+
+  const setOpen = (open: boolean) => {
+    if (!button || !menu) return;
+    button.setAttribute("aria-expanded", String(open));
+    button.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    menu.hidden = !open;
+  };
+
+  button?.addEventListener("click", () => setOpen(button.getAttribute("aria-expanded") !== "true"));
+  menu?.addEventListener("click", (event) => {
+    if ((event.target as Element).closest("a")) setOpen(false);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") setOpen(false);
+  });
+
+  // Highlight the nav link for the section crossing the middle of the viewport.
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-nav-link]"));
+  const sections = [...new Set(links.map((link) => link.hash.slice(1)))]
+    .map((id) => document.getElementById(id))
+    .filter((section): section is HTMLElement => section !== null);
+
+  const markActive = (id: string) => {
+    links.forEach((link) => {
+      if (link.hash === `#${id}`) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    });
+  };
+
+  if (sections.length) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) markActive(entry.target.id);
+        });
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    sections.forEach((section) => observer.observe(section));
+
+    // The last section can be too short to reach the middle band, so handle the page bottom explicitly.
+    window.addEventListener(
+      "scroll",
+      () => {
+        const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+        if (atBottom) markActive(sections[sections.length - 1].id);
+      },
+      { passive: true },
+    );
+  }
+</script>

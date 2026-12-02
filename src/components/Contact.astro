@@ -1,0 +1,78 @@
+---
+import Section from "./Section.astro";
+import Icon from "./Icon.astro";
+import type { IconName } from "./icons";
+import { profile } from "../data/portfolio";
+
+interface Detail {
+  label: string;
+  value: string;
+  icon: IconName;
+  href?: string;
+}
+
+const details: Detail[] = [
+  { label: "Email", value: profile.email, icon: "mail", href: `mailto:${profile.email}` },
+  { label: "LinkedIn", value: "linkedin.com/in/ganesh200428", icon: "linkedin", href: profile.linkedin },
+  { label: "GitHub", value: "github.com/ganesh200428", icon: "github", href: profile.github },
+  { label: "Location", value: profile.location, icon: "map-pin" },
+];
+---
+
+<Section id="contact" eyebrow="Get in touch" title="Contact" tone="surface">
+  <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16">
+    <div>
+      <p class="max-w-md text-lg">
+        For roles, collaborations or questions about my work, reach out by email or connect with me on LinkedIn.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href={`mailto:${profile.email}`} class="btn btn-primary">
+          <Icon name="mail" class="h-4 w-4" />
+          Send an Email
+        </a>
+        <a href={profile.resume} download="Ganesh_S_Resume.pdf" class="btn btn-secondary">
+          <Icon name="download" class="h-4 w-4" />
+          Download Resume
+        </a>
+      </div>
+    </div>
+
+    <ul class="card divide-y divide-line overflow-hidden p-0">
+      {
+        details.map((item) => {
+          const external = item.href?.startsWith("http");
+          const content = (
+            <>
+              <span class="icon-tile h-10 w-10">
+                <Icon name={item.icon} />
+              </span>
+              <span class="min-w-0 flex-1">
+                <span class="block text-xs font-semibold uppercase tracking-wider text-muted">{item.label}</span>
+                <span class="block break-words font-medium text-ink">{item.value}</span>
+              </span>
+              {external && <Icon name="arrow-up-right" class="h-4 w-4 shrink-0 text-muted" />}
+            </>
+          );
+
+          return (
+            <li>
+              {item.href ? (
+                <a
+                  href={item.href}
+                  target={external ? "_blank" : undefined}
+                  rel={external ? "noopener noreferrer" : undefined}
+                  class="flex items-center gap-4 px-5 py-4 transition-colors hover:bg-surface"
+                >
+                  {content}
+                  {external && <span class="sr-only">(opens in a new tab)</span>}
+                </a>
+              ) : (
+                <div class="flex items-center gap-4 px-5 py-4">{content}</div>
+              )}
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+</Section>

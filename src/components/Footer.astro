@@ -1,0 +1,21 @@
+---
+import { profile } from "../data/portfolio";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-line bg-page">
+  <div class="container-page flex flex-col items-center justify-between gap-3 py-8 text-sm text-muted sm:flex-row">
+    <p>
+      <span class="font-semibold text-ink">{profile.name}</span>
+      <span aria-hidden="true"> · </span>
+      {profile.headline}
+    </p>
+    <p>
+      © {year}
+      {profile.name}
+      <span aria-hidden="true"> · </span>
+      <a href="/#home" class="font-medium text-ink transition-colors hover:text-accent">Back to top</a>
+    </p>
+  </div>
+</footer>

@@ -1,0 +1,40 @@
+---
+import Section from "./Section.astro";
+import { experience } from "../data/portfolio";
+---
+
+<Section id="experience" eyebrow="Where I have worked" title="Professional Experience">
+  <ol class="ml-2 space-y-10 border-l border-line md:ml-3">
+    {
+      experience.map((job) => (
+        <li class="relative pl-7 md:pl-10">
+          <span
+            class="absolute -left-[8px] top-8 h-3.5 w-3.5 rounded-full border-2 border-accent bg-page"
+            aria-hidden="true"
+          />
+          <article class="card p-6 md:p-8">
+            <header class="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-8">
+              <div>
+                <h3 class="text-xl">{job.role}</h3>
+                <p class="mt-1 font-medium text-accent-strong">{job.org}</p>
+              </div>
+              <div class="text-sm text-muted sm:text-right">
+                <p class="font-semibold text-ink">{job.period}</p>
+                <p class="mt-0.5">{job.location}</p>
+              </div>
+            </header>
+
+            <ul class="mt-6 space-y-3 text-[0.95rem]">
+              {job.points.map((point) => (
+                <li class="flex gap-3">
+                  <span class="mt-[0.55rem] h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        </li>
+      ))
+    }
+  </ol>
+</Section>
